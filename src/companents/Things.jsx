@@ -1,76 +1,113 @@
+
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import heroImg from "../assets/Imags/hero.png";
+import { toast } from "react-toastify";
 
 function Things() {
-  return (
-    <section className="things-section">
-      <div className="things-container">
-        {/* Kategoriya tugmalari */}
-        <div className="category-tabs-wrapper">
-          <div className="category-tabs">
-            <button className="category-tab active">All</button>
-            <button className="category-tab">Technology</button>
-            <button className="category-tab">Productivity</button>
-            <button className="category-tab">Design</button>
-          </div>
-        </div>
+    let [posts, setPosts] = useState([]);
+    let [category, setCategory] = useState("All");
 
-        {/* Post kartalari */}
-        <div className="posts-grid">
-          {/* 1 ta statik namuna karta (Backend ulanganda o'chirasiz) */}
-          <article className="post-card">
-            <div className="post-image">
-              <img src={heroImg} alt="The Future of Web Development" />
-              <span className="post-badge">Technology</span>
-            </div>
+    useEffect(() => {
+        async function getData() {
+            try {
+                let res = await fetch(
+                    "https://blogify-oquvchi.vercel.app/api/posts"
+                );
 
-            <div className="post-body">
-              <div className="post-date">
-                <span>📅</span>
-                <span>Nov 20, 2025</span>
-              </div>
+                if (!res.ok) {
+                    throw new Error("API da xatolik");
+                }
 
-              <h3>The Future of Web Development</h3>
-              <p>
-                Exploring the latest trends and technologies shaping the future
-                of web development in 2024.
-              </p>
+                let data = await res.json();
+                setPosts(data.posts);
 
-              <Link to="/postDetails" className="read-more">
-                Read more <span>→</span>
-              </Link>
-            </div>
-          </article>
+            } catch (error) {
+                console.log(error);
+                toast.error("Ma'lumot olishda xatolik");
+            }
+        }
 
-          {
-            /*
-            backend ulanganda ochiladi:
+        getData();
+    }, []);
 
-            posts.map((post) => (
-              <article className="post-card" key={post.id}>
-                <div className="post-image">
-                  <img src={post.image} alt={post.title} />
-                  <span className="post-badge">{post.category}</span>
+    let categories = [
+        "All",
+        "Technology",
+        "Productivity",
+        "Design"
+    ];
+
+    let filteredPosts = category === "All"
+        ? posts
+        : posts.filter((post) => post.category === category);
+
+    return (
+        <section className="things-section">
+            <div className="things-container">
+
+                <div className="category-tabs-wrapper">
+                    <div className="category-tabs">
+
+                        {categories.map((item) => (
+                            <button
+                                key={item}
+                                onClick={() => setCategory(item)}
+                                className={`category-tab ${
+                                    category === item ? "active" : ""
+                                }`}
+                            >
+                                {item}
+                            </button>
+                        ))}
+
+                    </div>
                 </div>
-                <div className="post-body">
-                  <div className="post-date">
-                    <span>📅</span>
-                    <span>{post.date}</span>
-                  </div>
-                  <h3>{post.title}</h3>
-                  <p>{post.description}</p>
-                  <Link to={`/postDetails/${post.id}`} className="read-more">
-                    Read more <span>→</span>
-                  </Link>
+
+                <div className="posts-grid">
+
+                    {filteredPosts.map((post) => (
+                        <article className="post-card" key={post.id}>
+
+                            <div className="post-image">
+                                <img src={post.image} alt={post.title} />
+
+                                <span className="post-badge">
+                                    {post.category}
+                                </span>
+                            </div>
+
+                            <div className="post-body">
+
+                                <div className="post-date">
+                                    <span>📅</span>
+                                    <span>
+                                        {new Date(post.createdAt)
+                                            .toLocaleDateString("en-US", {
+                                                month: "short",
+                                                day: "numeric",
+                                                year: "numeric"
+                                            })}
+                                    </span>
+                                </div>
+
+                                <h3>{post.title}</h3>
+                                <p>{post.excerpt}</p>
+
+                                <Link
+                                    to={`/postDetails/${post.id}`}
+                                    className="read-more"
+                                >
+                                    Read more <span>→</span>
+                                </Link>
+
+                            </div>
+                        </article>
+                    ))}
+
                 </div>
-              </article>
-            ))
-            */
-          }
-        </div>
-      </div>
-    </section>
-  );
+            </div>
+        </section>
+    );
 }
 
 export default Things;

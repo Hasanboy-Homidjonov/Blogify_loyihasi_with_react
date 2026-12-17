@@ -14,7 +14,7 @@ import Login from "./pages/Auth/Login";
 import Home from "./pages/Public/Home";
 import PostDetails from "./pages/Public/PostDetails";
 import Posts from "./pages/Public/Posts";
-
+import { toast } from "react-toastify";
 const routes = createBrowserRouter([
   {
     path:"/",
@@ -25,7 +25,7 @@ const routes = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "postDetails",
+        path: "postDetails/:id",
         element: <PostDetails />,
       },
       {
