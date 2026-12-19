@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter} from "react-router-dom";
 // Layouts
 import AdminLayout from "./layouts/AdminLayout";
 import AuthLayout from "./layouts/AuthLayout";
@@ -15,7 +15,7 @@ import Home from "./pages/Public/Home";
 import PostDetails from "./pages/Public/PostDetails";
 import Posts from "./pages/Public/Posts";
 import { toast } from "react-toastify";
-const routes = createBrowserRouter([
+export const routes = createBrowserRouter([
   {
     path:"/",
     element: <PublicLayout />,
@@ -60,10 +60,3 @@ const routes = createBrowserRouter([
 
   },
 ]);
-
-
-function App() {
-  return <RouterProvider router={routes}/>
-}
-
-export default App
