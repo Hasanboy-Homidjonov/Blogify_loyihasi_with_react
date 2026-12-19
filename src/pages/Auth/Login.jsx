@@ -1,4 +1,4 @@
-import logo from "../../assets/imags/SVG.svg";
+import logo from "../../assets/Imags/SVG.svg";
 import luck from "../../assets/Imags/login.png";
 import { Link } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
